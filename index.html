@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111814">
+  <title>SLIME BREAK - スライム脱出作戦</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section id="title-screen" class="screen title-screen" aria-labelledby="game-title">
+      <img class="title-art" src="assets/stage_1.png" alt="洞窟でスライムと遭遇した紫髪の冒険者">
+      <div class="title-shade"></div>
+      <div class="title-content">
+        <p class="eyebrow">TIMING ESCAPE GAME</p>
+        <h1 id="game-title"><span>SLIME</span> BREAK</h1>
+        <p class="title-copy">迫るスライムを振り切り、洞窟から脱出せよ。</p>
+        <div class="title-actions">
+          <button id="start-button" class="command primary" type="button">
+            <span aria-hidden="true">▶</span>
+            作戦開始
+          </button>
+          <button id="title-gallery-button" class="icon-button" type="button" title="ギャラリー" aria-label="ギャラリーを開く">▦</button>
+        </div>
+      </div>
+      <p class="title-credit">SHORT PURPLE HAIR PROJECT</p>
+    </section>
+
+    <section id="game-screen" class="screen game-screen is-hidden" aria-label="ゲーム画面">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">ESCAPE MISSION</p>
+          <h2>スライム脱出作戦</h2>
+        </div>
+        <div class="topbar-actions">
+          <button id="sound-button" class="icon-button" type="button" title="効果音" aria-label="効果音のオン・オフ">♪</button>
+          <button id="game-gallery-button" class="icon-button" type="button" title="ギャラリー" aria-label="ギャラリーを開く">▦</button>
+          <button id="quit-button" class="icon-button" type="button" title="タイトルへ戻る" aria-label="タイトルへ戻る">×</button>
+        </div>
+      </header>
+
+      <div class="battle-layout">
+        <section class="scene-panel" aria-live="polite">
+          <img id="scene-image" src="assets/stage_1.png" alt="">
+          <div class="round-badge">
+            <span id="round-number">ROUND 1</span>
+            <strong id="round-name">遭遇</strong>
+          </div>
+          <div id="scene-flash" class="scene-flash" aria-hidden="true"></div>
+          <div id="result-callout" class="result-callout is-hidden"></div>
+        </section>
+
+        <aside class="control-panel">
+          <section class="status-section" aria-label="戦況">
+            <div class="status-heading">
+              <div>
+                <span class="status-label">PLAYER</span>
+                <strong>紫髪の冒険者</strong>
+              </div>
+              <span id="turn-counter" class="turn-counter">TURN 1</span>
+            </div>
+
+            <div class="meter-group">
+              <div class="meter-row">
+                <div class="meter-copy">
+                  <span>体力</span>
+                  <output id="hp-value">100</output>
+                </div>
+                <div class="meter-track">
+                  <div id="hp-meter" class="meter-fill hp-meter"></div>
+                </div>
+              </div>
+              <div class="meter-row">
+                <div class="meter-copy">
+                  <span>拘束度</span>
+                  <output id="bind-value">0</output>
+                </div>
+                <div class="meter-track">
+                  <div id="bind-meter" class="meter-fill bind-meter"></div>
+                </div>
+              </div>
+              <div class="meter-row">
+                <div class="meter-copy">
+                  <span>敵耐久</span>
+                  <output id="enemy-value">100</output>
+                </div>
+                <div class="meter-track">
+                  <div id="enemy-meter" class="meter-fill enemy-meter"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="mission-section">
+            <p class="section-kicker">CURRENT OBJECTIVE</p>
+            <h3 id="mission-title">小型スライムを突破する</h3>
+            <p id="mission-copy">中心に近いほど強力な一撃になります。</p>
+          </section>
+
+          <section class="timing-section" aria-label="タイミングゲージ">
+            <div class="timing-header">
+              <span>ATTACK WINDOW</span>
+              <strong id="timing-state">狙いを定める</strong>
+            </div>
+            <div id="timing-track" class="timing-track">
+              <div id="target-zone" class="target-zone">
+                <span class="perfect-zone"></span>
+              </div>
+              <div id="timing-marker" class="timing-marker"></div>
+            </div>
+          </section>
+
+          <div class="action-row">
+            <button id="strike-button" class="command primary strike-button" type="button">
+              <span aria-hidden="true">⚡</span>
+              攻撃
+            </button>
+            <button id="burst-button" class="command secondary burst-button" type="button" aria-pressed="false">
+              <span aria-hidden="true">◆</span>
+              気合
+              <small id="burst-count">2</small>
+            </button>
+          </div>
+
+          <ol id="battle-log" class="battle-log" aria-label="戦闘ログ">
+            <li>洞窟の奥でスライムの群れに遭遇した。</li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <section id="ending-screen" class="screen ending-screen is-hidden" aria-labelledby="ending-title">
+      <img id="ending-image" class="ending-art" src="assets/ending_escape.png" alt="">
+      <div class="ending-shade"></div>
+      <div class="ending-content">
+        <p id="ending-kicker" class="eyebrow">MISSION COMPLETE</p>
+        <h2 id="ending-title">現実世界へ帰還</h2>
+        <p id="ending-copy">辛くもゲームからログアウトした。記録はギャラリーに保存されました。</p>
+        <dl class="ending-score">
+          <div>
+            <dt>SCORE</dt>
+            <dd id="score-value">0000</dd>
+          </div>
+          <div>
+            <dt>RANK</dt>
+            <dd id="rank-value">A</dd>
+          </div>
+        </dl>
+        <div class="ending-actions">
+          <button id="retry-button" class="command primary" type="button">
+            <span aria-hidden="true">↻</span>
+            再挑戦
+          </button>
+          <button id="ending-gallery-button" class="command secondary" type="button">
+            <span aria-hidden="true">▦</span>
+            記録を見る
+          </button>
+          <button id="ending-title-button" class="icon-button" type="button" title="タイトルへ戻る" aria-label="タイトルへ戻る">×</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="gallery-dialog" class="gallery-dialog">
+    <div class="gallery-header">
+      <div>
+        <p class="eyebrow">MISSION ARCHIVE</p>
+        <h2>ギャラリー</h2>
+      </div>
+      <button id="gallery-close-button" class="icon-button" type="button" title="閉じる" aria-label="ギャラリーを閉じる">×</button>
+    </div>
+    <div id="gallery-grid" class="gallery-grid"></div>
+    <p id="gallery-progress" class="gallery-progress"></p>
+  </dialog>
+
+  <script src="game.js"></script>
+</body>
+</html>
